@@ -1,6 +1,6 @@
-Bucket,Public Access,Versioning,Encryption,Compliance Score
-cf-templates-1c90n1nln68sb-us-east-1,PRIVATE,DISABLED,ENABLED,67%
-khalida-backup-storage-bucket,PRIVATE,ENABLED,ENABLED,100%
-khalida-demo-bucket-2025,PRIVATE,ENABLED,ENABLED,100%
-khalida-public-assets-bucket,PRIVATE,DISABLED,ENABLED,67%
-khalida-secure-data-bucket,PRIVATE,ENABLED,ENABLED,100%
+Bucket,Public Access,Versioning,Encryption,Compliance Score,Risk Level
+cf-templates-1c90n1nln68sb-us-east-1,PRIVATE,DISABLED,ENABLED,67%,Medium
+khalida-backup-storage-bucket,PRIVATE,ENABLED,ENABLED,100%,Low
+khalida-demo-bucket-2025,PRIVATE,ENABLED,ENABLED,100%,Low
+khalida-public-assets-bucket,PRIVATE,DISABLED,ENABLED,67%,Medium
+khalida-secure-data-bucket,PRIVATE,ENABLED,ENABLED,100%,Low
