@@ -1,16 +1,17 @@
 import boto3
 import csv
 
-# Connect to AWS S3
+# AWS Clients
 s3 = boto3.client('s3')
+iam = boto3.client('iam')
 
-# Get all buckets
-response = s3.list_buckets()
-
-# Store results for CSV
+# Store report data
 results = []
 
 print("\n=== S3 Security Compliance Scan ===")
+
+# Get all S3 buckets
+response = s3.list_buckets()
 
 for bucket in response["Buckets"]:
 
@@ -22,7 +23,6 @@ for bucket in response["Buckets"]:
     # Public Access Check
     try:
         s3.get_public_access_block(Bucket=bucket_name)
-
         public_status = "PRIVATE"
         print("Public Access : PRIVATE")
         score += 1
@@ -79,7 +79,7 @@ for bucket in response["Buckets"]:
     print(f"Compliance Score : {compliance_score:.0f}%")
     print(f"Risk Level       : {risk_level}")
 
-    # Store results
+    # Save for CSV
     results.append([
         bucket_name,
         public_status,
@@ -91,6 +91,7 @@ for bucket in response["Buckets"]:
 
 # Generate CSV Report
 with open("compliance_report.csv", "w", newline="") as file:
+
     writer = csv.writer(file)
 
     writer.writerow([
@@ -105,3 +106,37 @@ with open("compliance_report.csv", "w", newline="") as file:
     writer.writerows(results)
 
 print("\nReport saved as compliance_report.csv")
+
+# =====================================
+# IAM USER SECURITY SCAN
+# =====================================
+
+print("\n=== IAM User Scan ===")
+
+try:
+
+    users = iam.list_users()
+
+    for user in users["Users"]:
+
+        username = user["UserName"]
+
+        print(f"\nUser: {username}")
+
+        try:
+
+            mfa_devices = iam.list_mfa_devices(
+                UserName=username
+            )
+
+            if len(mfa_devices["MFADevices"]) > 0:
+                print("MFA Status : ENABLED")
+            else:
+                print("MFA Status : DISABLED")
+
+        except:
+            print("MFA Status : UNKNOWN")
+
+except Exception as e:
+
+    print("IAM Scan Error:", e)
